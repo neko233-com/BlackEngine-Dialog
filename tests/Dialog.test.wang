@@ -169,3 +169,27 @@ fn zero_length_line_and_events_drain(){
     Assert(!dl.Choose(b, 0));
     Assert(!dl.Update(b, 0.0));
 }
+
+@Test
+fn LiveLineSettersAndSnapshots() {
+    const box = dl.New();
+    Assert(dl.PushLine(box, "ask", "Neko", "Pick", "", "", ""));
+    Assert(dl.PushLine(box, "end", "", "Done", "", "", ""));
+    Assert(dl.Start(box, "ask"));
+    Assert(dl.SetNext(box, "ask", "end"));
+    Assert(dl.SetLineSpeed(box, "ask", 8.0));
+    Assert(dl.AddChoice(box, "ask", "Go", "end", "", "go", ""));
+    const line = dl.CurrentLine(box);
+    AssertEq(line.Next, "end");
+    Assert(line.Speed == 8.0);
+    line.Choices.Get(0).Text = "changed";
+    Assert(dl.CompleteTyping(box));
+    const choices = dl.CurrentChoices(box);
+    AssertEq(choices.Get(0).Text, "Go");
+    choices.Get(0).Record = "changed";
+    Assert(dl.Choose(box, 0));
+    Assert(dl.HasRecord(box, "go"));
+    const item = dl.HistoryAt(box, 0);
+    item.Choice = "changed";
+    AssertEq(dl.HistoryAt(box, 0).Choice, "Go");
+}

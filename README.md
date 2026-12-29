@@ -40,6 +40,8 @@ BlackEngine-Dialog/
 - `PushLine`, `SetNext`, `AddChoice`, `SetVar`, `GetVar`, `EvalCondition`
 - `Listener`: `OnLineStart`, `OnChar`, `OnLineComplete`, `OnChoice`, `OnEnd`
 
+`CurrentLine`, `CurrentChoices` and `HistoryAt` return independent snapshots. To change a playing line, use `SetNext`, `SetLineSpeed` or `AddChoice`. `AddListener` keeps the registered listener active for future callbacks.
+
 See `src/Lib.wang` for full signatures and class fields.
 
 ## Resources
@@ -48,7 +50,9 @@ See `src/Lib.wang` for full signatures and class fields.
 
 ## Build and Test
 
-```bash
+With an empty package cache, run `wang get --update .` and review the resolved `wjson` revision in `wang.lock`.
+
+```powershell
 # run VM tests
 wang test tests/Dialog.test.wang
 wang test tests/Resources.test.wang

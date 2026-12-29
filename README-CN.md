@@ -40,6 +40,8 @@ BlackEngine-Dialog/
 - `PushLine`、`SetNext`、`AddChoice`、`SetVar`、`GetVar`、`EvalCondition`
 - `Listener`：`OnLineStart`、`OnChar`、`OnLineComplete`、`OnChoice`、`OnEnd`
 
+`CurrentLine`、`CurrentChoices` 和 `HistoryAt` 返回独立快照。播放中可通过 `SetNext`、`SetLineSpeed` 和 `AddChoice` 更新当前台词。`AddListener` 保留已注册的监听器，供后续事件回调。
+
 完整签名与类字段见 `src/Lib.wang`。
 
 ## 资源说明
@@ -48,7 +50,9 @@ BlackEngine-Dialog/
 
 ## 构建与测试
 
-```bash
+首次使用空缓存时，运行 `wang get --update .` 并核对 `wang.lock` 中的 `wjson` 版本。
+
+```powershell
 # VM 测试
 wang test tests/Dialog.test.wang
 wang test tests/Resources.test.wang
